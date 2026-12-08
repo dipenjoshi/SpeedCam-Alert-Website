@@ -6,7 +6,7 @@
   <title>SpeedCam Alert — Battery-Smart Speed Camera Alerts for Android</title>
   <meta
     name="description"
-    content="Directional speed camera alerts 1,500 feet ahead with automatic driving detection, zero GPS drain when parked, natural voice warnings, and live camera data sync."
+    content="Directional speed camera alerts 1,500 feet ahead with automatic driving detection, zero GPS drain when parked, natural voice warnings, and offline-ready coverage."
   />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
@@ -25,10 +25,8 @@
       --green-soft: rgba(16, 185, 129, 0.14);
       --red: #ff3b5c;
       --red-soft: rgba(255, 59, 92, 0.14);
-      --amber: #ffb020;
       --radius-lg: 20px;
       --radius-md: 14px;
-      --radius-sm: 10px;
     }
 
     * {
@@ -117,20 +115,14 @@
     .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
+      gap: 7px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 0.84rem;
       font-weight: 600;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .nav-pill:hover {
-      border-color: var(--accent);
-      background: var(--surface-elevated);
     }
 
     .dot-live {
@@ -571,170 +563,6 @@
       color: var(--text-secondary);
     }
 
-    /* Live Camera Directory */
-    .dataset-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .dataset-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(25, 34, 49, 0.45);
-    }
-
-    .search-input {
-      flex: 1 1 260px;
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      height: 36px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--text);
-      color: #0b0e14;
-      border-color: var(--text);
-    }
-
-    .dataset-stats {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 20px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .camera-list {
-      max-height: 460px;
-      overflow-y: auto;
-      divide-y: 1px solid var(--border-subtle);
-    }
-
-    .camera-row {
-      display: grid;
-      grid-template-columns: 52px 1fr auto auto;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .camera-row:last-child {
-      border-bottom: none;
-    }
-
-    .camera-row:hover {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .status-pill.live {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .status-pill.installing {
-      background: rgba(255, 176, 32, 0.14);
-      color: var(--amber);
-    }
-
-    .map-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .map-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .empty-state {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    .endpoint-note {
-      margin-top: 16px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .endpoint-note code {
-      color: var(--text);
-      background: var(--bg);
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-    }
-
     /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -766,16 +594,6 @@
         display: none;
       }
     }
-
-    @media (max-width: 600px) {
-      .camera-row {
-        grid-template-columns: 46px 1fr auto;
-      }
-
-      .camera-row .status-pill {
-        display: none;
-      }
-    }
   </style>
 </head>
 <body>
@@ -788,12 +606,11 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#coverage">Camera Data</a>
       </nav>
-      <a href="./data.json" class="nav-pill" target="_blank" rel="noopener">
+      <span class="nav-pill">
         <span class="dot-live" aria-hidden="true"></span>
-        <span>data.json</span>
-      </a>
+        <span>Android App</span>
+      </span>
     </div>
   </header>
 
@@ -809,14 +626,10 @@
             are parked or walking.
           </p>
           <div class="hero-actions">
-            <a href="#coverage" class="btn btn-primary">Browse Camera Coverage</a>
-            <a href="./data.json" class="btn btn-secondary" target="_blank" rel="noopener">Open /data.json</a>
+            <a href="#features" class="btn btn-primary">Explore Features</a>
+            <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
           </div>
           <div class="hero-metrics">
-            <div class="metric-box">
-              <div class="metric-value" id="hero-camera-count">125</div>
-              <div class="metric-label">Mapped Cameras</div>
-            </div>
             <div class="metric-box">
               <div class="metric-value">1,500 ft</div>
               <div class="metric-label">Advance Warning</div>
@@ -824,6 +637,10 @@
             <div class="metric-box">
               <div class="metric-value">0%</div>
               <div class="metric-label">GPS When Parked</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-value">5 min</div>
+              <div class="metric-label">Auto-Stop Timeout</div>
             </div>
           </div>
         </div>
@@ -987,10 +804,10 @@
                 <path d="M16 16h5v5" />
               </svg>
             </div>
-            <h3>Offline-Ready with Live Sync</h3>
+            <h3>Offline-Ready with Seamless Updates</h3>
             <p>
-              Camera locations are bundled offline inside the app and automatically sync with the latest
-              <code>/data.json</code> feed on launch or on demand.
+              Camera locations are stored locally inside the app so alerts work even without mobile
+              signal, while keeping coverage up to date automatically.
             </p>
           </article>
         </div>
@@ -1021,8 +838,8 @@
             <span class="step-badge on">GPS ON • Driving</span>
             <h3>2. Driving Starts Automatically</h3>
             <p>
-              When an <code>IN_VEHICLE</code> transition triggers, SpeedCam Alert wakes automatically,
-              monitors cameras 1,500 ft ahead in your heading, and delivers timely audio warnings.
+              When driving begins, SpeedCam Alert wakes automatically, monitors cameras 1,500 ft ahead
+              in your heading, and delivers timely audio warnings.
             </p>
           </div>
           <div class="step-card">
@@ -1036,185 +853,13 @@
         </div>
       </div>
     </section>
-
-    <section id="coverage">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">Live Dataset</div>
-          <h2>Camera locations powered by <code>/data.json</code></h2>
-          <p>
-            This directory reads directly from <code>./data.json</code> in this repository. Updating
-            <code>data.json</code> immediately updates both this page and synced apps.
-          </p>
-        </div>
-
-        <div class="dataset-panel">
-          <div class="dataset-toolbar">
-            <input
-              id="camera-search"
-              class="search-input"
-              type="search"
-              placeholder="Search street or cross street (e.g. Victory Blvd, Figueroa, Ventura)..."
-              aria-label="Search camera locations"
-            />
-            <div class="filter-group" role="group" aria-label="Filter cameras by status">
-              <button type="button" class="chip active" data-filter="all">All</button>
-              <button type="button" class="chip" data-filter="live">Active</button>
-              <button type="button" class="chip" data-filter="installing">Installing</button>
-            </div>
-          </div>
-
-          <div class="dataset-stats">
-            <span id="dataset-summary">Loading camera dataset from /data.json...</span>
-            <span id="dataset-updated"></span>
-          </div>
-
-          <div id="camera-list" class="camera-list" role="region" aria-live="polite">
-            <div class="empty-state">Loading locations...</div>
-          </div>
-        </div>
-
-        <div class="endpoint-note">
-          <span>
-            JSON data feed endpoint: <code>./data.json</code>
-          </span>
-          <a href="./data.json" class="map-link" target="_blank" rel="noopener">View Raw JSON &rarr;</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
       <span>SpeedCam Alert • Android Speed Camera Alert Companion</span>
-      <a href="./data.json" target="_blank" rel="noopener">/data.json</a>
+      <span>Battery-First • Zero Idle GPS</span>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      const searchInput = document.getElementById("camera-search");
-      const listEl = document.getElementById("camera-list");
-      const summaryEl = document.getElementById("dataset-summary");
-      const updatedEl = document.getElementById("dataset-updated");
-      const heroCountEl = document.getElementById("hero-camera-count");
-      const filterButtons = Array.from(document.querySelectorAll(".chip[data-filter]"));
-
-      let cameras = [];
-      let activeFilter = "all";
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function render() {
-        const query = (searchInput.value || "").trim().toLowerCase();
-        const filtered = cameras.filter((cam) => {
-          if (activeFilter === "live" && !cam.isLive) return false;
-          if (activeFilter === "installing" && cam.isLive) return false;
-          if (!query) return true;
-          return cam.searchText.includes(query);
-        });
-
-        const liveCount = cameras.filter((c) => c.isLive).length;
-        const installingCount = cameras.length - liveCount;
-        summaryEl.textContent =
-          "Showing " + filtered.length + " of " + cameras.length + " cameras (" +
-          liveCount + " active, " + installingCount + " installing)";
-
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">No cameras match your filter.</div>';
-          return;
-        }
-
-        const html = filtered
-          .map((cam) => {
-            const mapsUrl =
-              "https://www.google.com/maps/search/?api=1&query=" +
-              encodeURIComponent(cam.lat + "," + cam.lon);
-            const pillClass = cam.isLive ? "live" : "installing";
-            const pillLabel = cam.isLive ? "Active" : "Installing";
-            return (
-              '<div class="camera-row">' +
-                '<div class="limit-sign" aria-label="Speed limit ' + cam.limit + ' MPH">' +
-                  "<span>LIMIT</span>" +
-                  "<span>" + escapeHtml(cam.limit) + "</span>" +
-                "</div>" +
-                '<div class="alert-meta">' +
-                  '<div class="alert-street">' + escapeHtml(cam.street) + "</div>" +
-                  '<div class="alert-cross">' + escapeHtml(cam.cross) + "</div>" +
-                "</div>" +
-                '<span class="status-pill ' + pillClass + '">' + pillLabel + "</span>" +
-                '<a class="map-link" href="' + mapsUrl + '" target="_blank" rel="noopener">Map</a>' +
-              "</div>"
-            );
-          })
-          .join("");
-
-        listEl.innerHTML = html;
-      }
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeFilter = btn.dataset.filter || "all";
-          filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
-          render();
-        });
-      });
-
-      searchInput.addEventListener("input", render);
-
-      fetch("./data.json")
-        .then((res) => {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then((geojson) => {
-          const features = Array.isArray(geojson.features) ? geojson.features : [];
-          cameras = features
-            .map((f) => {
-              const p = f.properties || {};
-              const coords = (f.geometry && f.geometry.coordinates) || [];
-              const lon = coords[0];
-              const lat = coords[1];
-              if (typeof lat !== "number" || typeof lon !== "number") return null;
-              const street = p.street || p.StreetName || "Unknown Street";
-              const fromSt = p.from_street || p.XStreet1 || "";
-              const toSt = p.to_street || p.XStreet2 || "";
-              const cross = [fromSt, toSt].filter(Boolean).join(" – ") || "Marked Corridor";
-              const limit = p.speed_limit_mph || p.speed_limi || 35;
-              const status = String(p.status || "").toLowerCase();
-              const isLive = status === "warning_period" || status === "active" || status === "live";
-              return {
-                street,
-                cross,
-                limit,
-                lat,
-                lon,
-                isLive,
-                searchText: (street + " " + cross + " " + limit).toLowerCase()
-              };
-            })
-            .filter(Boolean)
-            .sort((a, b) => a.street.localeCompare(b.street));
-
-          heroCountEl.textContent = String(cameras.length);
-          const checked = geojson.statusSource && (geojson.statusSource.checked || geojson.statusSource.edited);
-          if (checked) {
-            updatedEl.textContent = "Dataset updated: " + checked;
-          }
-          render();
-        })
-        .catch(() => {
-          summaryEl.textContent = "Could not load ./data.json (serve via GitHub Pages or a local HTTP server).";
-          listEl.innerHTML =
-            '<div class="empty-state">Host this folder on GitHub Pages to browse ./data.json live.</div>';
-        });
-    })();
-  </script>
 </body>
 </html>
